@@ -21,7 +21,7 @@ const link=(id,b,t,c,n='')=>`<button class="big-link" id="${id}"><b>${n?`<em>${n
 const synth=window.speechSynthesis;
 const pickVoice=()=>{const v=synth?.getVoices()||[],n=st.voice;return v.find(x=>x.name.toLowerCase().includes(n)&&/^en/i.test(x.lang))||v.find(x=>x.lang==={neerja:'en-IN',andrew:'en-US',sonia:'en-GB'}[n])||v.find(x=>/^en/i.test(x.lang))};
 synth?.getVoices();
-const sayText=t=>t.replace(/AD = AS/g,'A D equals A S').replace(/₹\s?([\d,]+)/g,'$1 rupees').replace(/ = /g,' equals ').replace(/→/g,', then ').replace(/^([a-z])\) /,'$1. ').replace(/[“”*]/g,'');
+const sayText=t=>t.replace(/AD = AS/g,'A D equals A S').replace(/₹\s?([\d,]+) crores/g,'$1 crore rupees').replace(/₹\s?(\d+(?:,\d+)*)/g,'$1 rupees').replace(/\(₹\)/g,'in rupees').replace(/\(₹ crores\)/g,'in crore rupees').replace(/ = /g,' equals ').replace(/ ÷ /g,' divided by ').replace(/ − /g,' minus ').replace(/−(?=\d)/g,'minus ').replace(/[₀-₉ₙ]/g,c=>' '+('₀₁₂₃₄₅₆₇₈₉'.indexOf(c)+1?'₀₁₂₃₄₅₆₇₈₉'.indexOf(c):'n')+' ').replace(/→/g,', then ').replace(/^([a-z])\) /,'$1. ').replace(/[“”*]/g,'');
 // onWord gets the number of the word being spoken and how many words there are
 const speak=(t,me,onWord)=>new Promise(done=>{if(!synth){msg('This browser cannot read aloud.');return done()}const s=sayText(t),n=x=>x.split(/\s+/).filter(Boolean).length,u=new SpeechSynthesisUtterance(s),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=slow?.7:.92;
  u.onboundary=e=>{if(me===run&&e.name!=='sentence')onWord?.(n(s.slice(0,e.charIndex)),n(s))};u.onend=done;u.onerror=x=>{if(!/cancel|interrupt/.test(x.error))msg('The voice did not start. Press the button again.');done()};window._u=u;synth.speak(u)});

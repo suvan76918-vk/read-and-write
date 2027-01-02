@@ -47,7 +47,7 @@ h4 .badge{vertical-align:2px;margin-left:4px}h4 small{font-weight:400;font-size:
 
 /* search, easy reading */
 #find{width:100%;border:2px solid var(--c1);border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink)}#find:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
-button{white-space:nowrap}.row1,.big-link,.sets button,.mark button,.chips button{white-space:normal}
+button{white-space:nowrap}.row1,.big-link,#pt button,.dgb,.sets button,.mark button,.chips button{white-space:normal}
 .row button,.voice button,.act button{max-width:100%}
 html{background:#fffaf0}html[data-bg=white]{background:#fff}html[data-bg=blue]{background:#e8f2fb}html[data-bg=green]{background:#ecf6ea}
 html[data-bg] body{background:transparent}
